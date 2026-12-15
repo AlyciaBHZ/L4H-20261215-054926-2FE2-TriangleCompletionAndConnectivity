@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On two vertices the only connected graph is the one edge graph. It is already complete and the reflexive closure gives a valid empty sequence.",
+      "clause": "triangle-connected",
+      "conclusion": "Both directions of the source biconditional are stated, using reflexive transitive closure up to the complete graph.",
+      "definitions": "The completion relation adds one absent edge when the resulting three-vertex set is complete. Connectivity is the Mathlib path property.",
+      "dependencies": "A triangle addition preserves components because the endpoints have a common neighbour. A connected graph with no further permitted move has no shortest path of length at least two.",
+      "hypotheses": "Only the size and simplicity restrictions are needed. The triangle clique witness has distinct endpoints and third vertex by cardinality.",
+      "nonvacuity": "With three vertices the two-edge path is an actual connected input with a nonempty valid completion of its only missing edge.",
+      "quantifiers": "The vertex count ranges over all natural numbers from two onward, followed by every labelled simple graph.",
+      "scope_and_credit": "The first paragraph on page two states this special case for triangle weak saturation. This is the independently useful equivalence preceding the tree corollary.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0729d1314dd8ba5eec41d3d4cc8bd8d9e46bb833b4dae5e6e69f9047fdc9e382",
+  "repository": "lean4human/L4H-20261215-054926-2FE2-TriangleCompletionAndConnectivity",
+  "reviewer_operation": "site-review--nMwEXz5BuM-QbEnfvl9PhFWE2w9tQ3kwBhRUXaHEJE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The vertex count ranges over all natural numbers from two onward, followed by every labelled simple graph. Both directions of the source biconditional are stated, using reflexive transitive closure up to the complete graph. A triangle addition preserves components because the endpoints have a common neighbour. A connected graph with no further permitted move has no shortest path of length at least two. The first paragraph on page two states this special case for triangle weak saturation. This is the independently useful equivalence preceding the tree corollary.",
+  "source_digest": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a",
+  "target_id": "proposition"
+}
