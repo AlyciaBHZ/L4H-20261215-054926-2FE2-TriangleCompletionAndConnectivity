@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FE2-TriangleCompletionAndConnectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d69e065cd846c81dfba7f40af779160ee8c060074a88fed55ad4e6035f262524",
+      "source": {
+        "revision": "687eaadd54293e97857d5ddbb13a28a3866289ec",
+        "path": "README.md",
+        "sha256": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 2, Triangle completion and connectivity",
+        "prior_credit": "Dubin and Peled recall this standard graph theoretic fact on page two."
+      },
+      "reading": {
+        "en": {
+          "statement": "Triangle weak saturation is equivalent to connectivity.",
+          "title": "Triangle completion and connectivity",
+          "value": "Triangle moves preserve components and shorten paths."
+        },
+        "zh": {
+          "statement": "图具有三角形弱饱和性当且仅当它连通。",
+          "title": "三角形补边与连通性",
+          "value": "三角形补边保持连通分支并缩短路径。"
+        }
+      }
+    }
+  }
 }
