@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For r = 3, K3-weak saturation is equivalent to graph connectivity, so minimally K3-\nweakly saturated graphs are spanning trees",
+      "id": "triangle-connected",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    (Relation.ReflTransGen (fills 3) G ⊤ ↔ G.Connected)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-687eaadd54293e97857d5ddbb13a28a3866289ec",
+  "reading": {
+    "en": {
+      "contribution": "Triangle weak saturation is equivalent to connectivity.",
+      "credit": "Dubin and Peled recall this standard graph theoretic fact on page two.",
+      "motivation": "Triangle moves preserve components and shorten paths.",
+      "statement": "Triangle weak saturation is equivalent to connectivity.",
+      "title": "Triangle completion and connectivity"
+    },
+    "zh": {
+      "contribution": "图具有三角形弱饱和性当且仅当它连通。",
+      "credit": "Dubin 和 Peled 在第二页回顾了这一图论事实。",
+      "motivation": "三角形补边保持连通分支并缩短路径。",
+      "statement": "图具有三角形弱饱和性当且仅当它连通。",
+      "title": "三角形补边与连通性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FE2-TriangleCompletionAndConnectivity",
+  "review_scope": {
+    "boundary_cases": "At two vertices a single edge is complete and no move is needed.",
+    "correspondence": {
+      "conclusion": "Triangle weak saturation is equivalent to connectivity.",
+      "correspondence": "A new triangle edge joins vertices already linked by a path of length two. For a connected graph repeatedly add such shortcuts until all distances are at most one.",
+      "definitions": "Let $G$ be a simple graph on $n\\ge2$ vertices. Triangle weak saturation means all missing edges can be added successively, each completing a triangle.",
+      "hypotheses": "Let $G$ be a simple graph on $n\\ge2$ vertices. Triangle weak saturation means all missing edges can be added successively, each completing a triangle.",
+      "reviewer": "site-review--nMwEXz5BuM-QbEnfvl9PhFWE2w9tQ3kwBhRUXaHEJE",
+      "scope": "p. 2, Triangle completion and connectivity",
+      "source_statement": "For r = 3, K3-weak saturation is equivalent to graph connectivity, so minimally K3-\nweakly saturated graphs are spanning trees"
+    },
+    "dependencies": "SimpleGraph and reflexive transitive closure of single edge additions.",
+    "domains": "Simple graphs on Fin n with unordered edge sets.",
+    "nonvacuity": "Paths admit repeated shortcuts.",
+    "preparer": "site-publication-687eaadd54293e97857d5ddbb13a28a3866289ec",
+    "reviewer": "site-review--nMwEXz5BuM-QbEnfvl9PhFWE2w9tQ3kwBhRUXaHEJE",
+    "source_sha256": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a",
+    "target_digest": "d69e065cd846c81dfba7f40af779160ee8c060074a88fed55ad4e6035f262524"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 2, Triangle completion and connectivity",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled recall this standard graph theoretic fact on page two.",
+    "revision": "687eaadd54293e97857d5ddbb13a28a3866289ec",
+    "sha256": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a"
+  },
+  "source_digest": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a",
+  "sources": {
+    "README.md": {
+      "sha256": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fills {V : Type} (r : ℕ) (G H : SimpleGraph V) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ u v, H.Adj u v ↔ G.Adj u v ∨ (u = x ∧ v = y) ∨ (u = y ∧ v = x)) ∧\n    ∃ S : Finset V, S.card = r ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → H.Adj u v\n\ndef minimalSat {V : Type} [Fintype V] (r : ℕ) (G : SimpleGraph V) : Prop :=\n  Relation.ReflTransGen (fills r) G ⊤ ∧\n    G.edgeSet.ncard = (r-2)*Fintype.card V - Nat.choose (r-1) 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    (Relation.ReflTransGen (fills 3) G ⊤ ↔ G.Connected)",
+    "state": "preparing",
+    "target_digest": "d69e065cd846c81dfba7f40af779160ee8c060074a88fed55ad4e6035f262524"
+  },
+  "target_id": "proposition"
+}
