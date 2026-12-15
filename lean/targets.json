@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d69e065cd846c81dfba7f40af779160ee8c060074a88fed55ad4e6035f262524",
-      "source": {
-        "revision": "687eaadd54293e97857d5ddbb13a28a3866289ec",
-        "path": "README.md",
-        "sha256": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 2, Triangle completion and connectivity",
-        "prior_credit": "Dubin and Peled recall this standard graph theoretic fact on page two."
-      },
       "reading": {
         "en": {
           "statement": "Triangle weak saturation is equivalent to connectivity.",
@@ -36,7 +23,44 @@
           "title": "三角形补边与连通性",
           "value": "三角形补边保持连通分支并缩短路径。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At two vertices a single edge is complete and no move is needed.",
+        "correspondence": {
+          "conclusion": "Triangle weak saturation is equivalent to connectivity.",
+          "correspondence": "A new triangle edge joins vertices already linked by a path of length two. For a connected graph repeatedly add such shortcuts until all distances are at most one.",
+          "definitions": "Let $G$ be a simple graph on $n\\ge2$ vertices. Triangle weak saturation means all missing edges can be added successively, each completing a triangle.",
+          "hypotheses": "Let $G$ be a simple graph on $n\\ge2$ vertices. Triangle weak saturation means all missing edges can be added successively, each completing a triangle.",
+          "reviewer": "site-review--nMwEXz5BuM-QbEnfvl9PhFWE2w9tQ3kwBhRUXaHEJE",
+          "scope": "p. 2, Triangle completion and connectivity",
+          "source_statement": "For r = 3, K3-weak saturation is equivalent to graph connectivity, so minimally K3-\nweakly saturated graphs are spanning trees"
+        },
+        "dependencies": "SimpleGraph and reflexive transitive closure of single edge additions.",
+        "domains": "Simple graphs on Fin n with unordered edge sets.",
+        "evidence": {
+          "audit_sha256": "50e92eaa3e96e36bbd7f208adb91f9ab606cfa9f82446840fc5896d32f44c044",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0729d1314dd8ba5eec41d3d4cc8bd8d9e46bb833b4dae5e6e69f9047fdc9e382"
+        },
+        "nonvacuity": "Paths admit repeated shortcuts.",
+        "preparer": "site-publication-687eaadd54293e97857d5ddbb13a28a3866289ec",
+        "reviewer": "site-review--nMwEXz5BuM-QbEnfvl9PhFWE2w9tQ3kwBhRUXaHEJE",
+        "source_sha256": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a",
+        "target_digest": "d69e065cd846c81dfba7f40af779160ee8c060074a88fed55ad4e6035f262524"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 2, Triangle completion and connectivity",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled recall this standard graph theoretic fact on page two.",
+        "revision": "687eaadd54293e97857d5ddbb13a28a3866289ec",
+        "sha256": "77d3d3ef0c4cb0f969f900ec8c9290c676d54ec703a435ac952aaf89d17a873a"
+      },
+      "state": "ready",
+      "target_digest": "d69e065cd846c81dfba7f40af779160ee8c060074a88fed55ad4e6035f262524"
     }
   }
 }
